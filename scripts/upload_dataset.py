@@ -1,4 +1,4 @@
-"""Register your own dataset in the LaminDB instance, so the benchmark can load it.
+"""Register your own dataset in the LaminDB instance, so that scripts/fetch_dataset.py can fetch it.
 
 The dataset must be an AnnData zarr store with the slots of a common dataset (see
 REQUIRED_SLOTS below). This script checks the slots, then stores the dataset as an
@@ -12,7 +12,9 @@ access to the instance in `.lamin/current_instance`:
 
 Then run the benchmark on it:
 
-    uv run python/run_benchmark.py --dataset <uid>
+    # put the uid in scripts/fetch_dataset.py, then
+    uv run scripts/fetch_dataset.py
+    uv run python/run_benchmark.py
 """
 
 import argparse

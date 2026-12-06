@@ -9,7 +9,7 @@ import argparse
 import anndata as ad
 
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument("--input", required=True, help="Common dataset, e.g. a cached LaminDB artifact")
+parser.add_argument("--input", default="resources_test/common/cxg_mouse_pancreas_atlas/dataset.anndata.zarr")
 parser.add_argument("--output_train", default="output/python/train.anndata.zarr")
 parser.add_argument("--output_test", default="output/python/test.anndata.zarr")
 parser.add_argument("--output_solution", default="output/python/solution.anndata.zarr")

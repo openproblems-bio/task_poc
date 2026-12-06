@@ -1,27 +1,22 @@
 """Run the whole benchmark on one dataset: split, methods, controls and metrics.
 
 Every step is a separate script that reads and writes files, so that each one can be run
-(and debugged) on its own. Run from the root of the repository:
+(and debugged) on its own. Run from the root of the repository, after fetching the dataset:
 
+    uv run scripts/fetch_dataset.py
     uv run python/run_benchmark.py
 """
 
-import argparse
 import json
 import os
 import subprocess
 import sys
 from pathlib import Path
 
-import lamindb as ln
 import pandas as pd
 
-parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-parser.add_argument("--dataset", default="NcNUHGCs1hm3sYJ70005", help="uid of the dataset artifact in LaminDB")
-parser.add_argument("--output_dir", default="output/python")
-args = parser.parse_args()
-
-out = Path(args.output_dir)
+dataset = "resources_test/common/cxg_mouse_pancreas_atlas/dataset.anndata.zarr"
+out = Path("output/python")
 out.mkdir(parents=True, exist_ok=True)
 
 # the template sets this on the docker image of every component: anndata then writes
@@ -37,10 +32,6 @@ def run(script, **arguments):
   print(f"\n>> python {' '.join(cmd)}", flush=True)
   subprocess.run([sys.executable, *cmd], check=True, env=env)
 
-
-# download the dataset, or reuse the copy in the local cache. is_run_input=False: only
-# read, don't record this run in the instance
-dataset = ln.Artifact.get(args.dataset).cache(is_run_input=False)
 
 run(
   "data_processors/process_dataset.py",

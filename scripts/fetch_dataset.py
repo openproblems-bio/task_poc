@@ -10,6 +10,8 @@ import shutil
 
 import lamindb as ln
 
+ln.connect("openproblems-bio/openproblems-staging")
+
 # the mouse pancreas atlas test dataset, as in `info.test_resources` of the template
 UID = "NcNUHGCs1hm3sYJ70005"
 DEST = "resources_test/common/cxg_mouse_pancreas_atlas/dataset.anndata.zarr"
